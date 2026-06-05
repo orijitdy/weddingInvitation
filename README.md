@@ -22,52 +22,53 @@ A royal, romantic-futuristic static wedding invitation site for **Dolan Biswas**
 ## 📂 File Structure
 
 ```
-wedding/
+Wedding invitation/
 ├── index.html                   ← Main page (all sections)
-├── config.properties            ← Edit dates & venue URLs here
-├── build.js                     ← Node.js build-time injector (optional)
-├── package.json
-├── README.md
+├── config.properties            ← Live configuration source
+├── build.js                     ← Build script that writes dist/index.html
 ├── assets/
-│   ├── css/
-│   │   └── styles.css
+│   ├── css/styles.css           ← Theme, layout, responsive styles
 │   └── js/
-│       ├── config-parser.js     ← Runtime config loader
-│       └── main.js              ← All interactions
-└── Photo Galary/                ← ⚠ Exact folder name (with space)
-    ├── Engagement/
-    │   ├── engagement-01.jpg
-    │   └── ...
-    ├── Wedding/
-    │   ├── wedding-01.jpg
-    │   └── ...
-    └── Reception/
-        ├── reception-01.jpg
-        └── ...
+│       ├── config-parser.js     ← Loads config.properties at runtime
+│       └── main.js              ← Gallery, countdown, RSVP, animations
+├── Photo Galary/                ← Exact folder name (with space)
+│   ├── Engagement/
+│   ├── Wedding/
+│   └── Reception/
+├── dist/                        ← Generated deployment output
+└── README.md
 ```
 
 ---
 
 ## ⚙️ Configuration
 
-Edit **`config.properties`** to update dates and venue links:
+Edit **`config.properties`** to update the live event details. The current project configuration is:
 
 ```properties
-# Date format: DD/MM/YYYY
 engagement.date=01/10/2027
+engagement.time=6:00 PM onwards
 wedding.date=29/01/2027
+wedding.time=11:00 AM onwards
 reception.date=31/01/2027
+reception.time=7:00 PM onwards
 
-# Paste the full Google Maps share URL for each venue
-engagement.venue=https://maps.google.com/?q=Your+Engagement+Venue+Address
-wedding.venue=https://maps.google.com/?q=Your+Wedding+Venue+Address
-reception.venue=https://maps.google.com/?q=Your+Reception+Venue+Address
+engagement.venue=https://www.google.com/maps?sca_esv=2c335ba9186fa769&rlz=1C1VDKB_enIN1138IN1138&cs=1&kgmid=/g/11dyxl1y7r&shem=rimspwouoe&shndl=30&kgs=635217be8edd4dac&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KeN8ENI_dwI6MQaXQOd3nJBv&daddr=9+and+10,+Gokhale+Rd,+Gokhel+Road,+Bhowanipore,+Kolkata,+West+Bengal+700020
+wedding.venue=https://www.google.com/maps?rlz=1C1VDKB_enIN1138IN1138&sca_esv=2c335ba9186fa769&sxsrf=ANbL-n48mH_4gWzjeqfLJWi68SVbWmUrvA:1780692799854&biw=1280&bih=585&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KZFKrIk9dwI6MdqjujMv35oT&daddr=12,+Lee+Rd,+Sreepally,+Bhowanipore,+Kolkata,+West+Bengal+700020
+reception.venue=https://www.google.com/maps/dir//ARYAN+PALACE,+6A,+behind+Mukundapur+bhavan,+Chit+Kalikapur,+Mukundapur,+Kolkata,+West+Bengal+700099/@22.577152,88.5096448,15z/data=!3m1!4b1!4m8!4m7!1m0!1m5!1m1!1s0x3a02716780131aaf:0x6289b89aa188493!2m2!1d88.4064956!2d22.4897134?entry=ttu&g_ep=EgoyMDI2MDYwMS4wIKXMDSoASAFQAw%3D%3D
 
-# Venue display names
-engagement.venue.name=Grand Ballroom, Kolkata
-wedding.venue.name=Wedding Hall, Kolkata
-reception.venue.name=The Royal Garden, Kolkata
+engagement.venue.name=Gokhele Road, Kolkata
+wedding.venue.name=Lee Banquet Hall, Kolkata
+reception.venue.name=The Aryan Palace, Kolkata
+
+bride.name=Dolan Biswas
+groom.name=Arijit Dey
+
+show.rsvp=no
+show.registry=no
 ```
+
+> The current config already sets RSVP and registry visibility to off (`show.rsvp=no`, `show.registry=no`). Change those to `yes` if those sections should appear in the site.
 
 > **How to get a Google Maps URL:** Open Google Maps → search for your venue → click Share → Copy Link. Paste the link as the venue value.
 
@@ -194,7 +195,8 @@ Replace the fetch URL in `main.js` with your API endpoint and adjust headers/bod
 | Registry links | `index.html` → Registry section `<a href="#">` links |
 | Love story text | `index.html` → Story section paragraphs |
 | Gallery photos | `Photo Galary/*/` + `GALLERY_IMAGES` in `main.js` |
-| Bride/groom names | Already set as **Dolan Biswas** & **Arijit Dey** |
+| Bride/groom names | `config.properties` → `bride.name`, `groom.name` |
+| RSVP / Registry visibility | `config.properties` → `show.rsvp`, `show.registry` |
 | Colour palette | `assets/css/styles.css` → `:root` CSS variables |
 
 ---
