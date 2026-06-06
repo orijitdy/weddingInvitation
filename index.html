@@ -18,7 +18,12 @@
   <link rel="stylesheet" href="assets/css/styles.css" />
 
   <!-- Prefetch hero image placeholder -->
-  <link rel="prefetch" as="image" href="Photo Galary/Wedding/hero.jpg" />
+  <link rel="prefetch" as="image" href="Photo Galary/Engagement/hero.jpg" />
+
+  <script>
+    window.__APP_CONFIG = window.__APP_CONFIG || {};
+    window.__APP_CONFIG.homePageVideoURL = 'https://drive.google.com/file/d/1SvU69EFRKaZylPR2A2lfD9p7PD_OHufx/view?usp=drive_link';
+  </script>
 </head>
 <body>
 
@@ -107,9 +112,17 @@
     </h2>
     <div class="story-grid">
       <div class="story-image-wrap reveal-left">
-        <div class="story-img-placeholder" aria-label="Couple photo">
+        <div class="story-img-placeholder" aria-label="Love story video">
           <div class="story-img-inner">
-            <img src="home.jpg" alt="Couple photo" style="width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;" />
+            <video
+              id="homePageVideo"
+              controls
+              playsinline
+              autoplay
+              loop
+              preload="metadata"
+              style="width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;"
+            ></video>
           </div>
         </div>
         <div class="story-img-frame" aria-hidden="true"></div>

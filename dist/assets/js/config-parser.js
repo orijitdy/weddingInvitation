@@ -10,6 +10,7 @@
  *   show.rsvp            | show.registry
  *   engagement.venue     | wedding.venue     | reception.venue
  *   engagement.venue.name | wedding.venue.name | reception.venue.name
+ *   homePageVideoURL
  * ─────────────────────────────────────────────────────
  */
 
@@ -72,6 +73,17 @@
     return !['no', 'false', '0', 'off'].includes(value);
   }
 
+  function normalizeVideoUrl(rawUrl) {
+    if (!rawUrl) return rawUrl;
+
+    const fileMatch = String(rawUrl).match(/drive\.google\.com\/file\/d\/([^/?#]+)/i);
+    if (fileMatch) {
+      return `https://drive.google.com/uc?export=download&id=${fileMatch[1]}`;
+    }
+
+    return rawUrl;
+  }
+
   /**
    * Apply config values to DOM elements.
    * Called once config has been loaded.
@@ -132,6 +144,19 @@
     if (wedVN) wedVN.textContent = wedVenueName;
     if (recVN) recVN.textContent = recVenueName;
 
+    // ── Story Video ─────────────────────────────────────────────
+    const useUrlVideo = String(cfg['homePageVideoIsURL'] ?? 'no').trim().toLowerCase() === 'yes';
+    const defaultVideoUrl = 'Photo Galary/PreWedding/Video/preWeddingVideo.mp4';
+    const homePageVideoURL = useUrlVideo
+      ? normalizeVideoUrl(cfg['homePageVideoURL'] || defaultVideoUrl)
+      : defaultVideoUrl;
+
+    const storyVideo = document.getElementById('homePageVideo');
+    if (storyVideo) {
+      storyVideo.src = homePageVideoURL;
+      storyVideo.load();
+    }
+
     // ── Venue Map Links ──────────────────────────────────────────
     const engUrl = cfg['engagement.venue'];
     const wedUrl = cfg['wedding.venue'];
@@ -177,6 +202,7 @@
    * Falls back to hardcoded defaults if fetch fails (offline / CORS).
    */
   async function loadConfig() {
+    const inlineCfg = (window.__APP_CONFIG && typeof window.__APP_CONFIG === 'object') ? window.__APP_CONFIG : {};
     const defaults = {
       'engagement.date':       '01/10/2027',
       'engagement.time':       '6:00 PM onwards',
@@ -192,7 +218,14 @@
       'engagement.venue.name': 'Gokhele Road, Kolkata',
       'wedding.venue.name':    'Lee Banquet Hall, Kolkata',
       'reception.venue.name':  'The Aryan Palace, Kolkata',
+      'homePageVideoIsURL':    'no',
+      'homePageVideoURL':      'Photo Galary/PreWedding/Video/preWeddingVideo.mp4',
     };
+
+    if (window.location.protocol === 'file:' && Object.keys(inlineCfg).length) {
+      applyConfig({ ...defaults, ...inlineCfg });
+      return;
+    }
 
     try {
       const configUrl = 'config.properties?ts=' + Date.now();
@@ -202,16 +235,16 @@
         if (!fallback.ok) throw new Error(`HTTP ${fallback.status}`);
         const text = await fallback.text();
         const cfg  = parseProperties(text);
-        applyConfig({ ...defaults, ...cfg });
+        applyConfig({ ...defaults, ...inlineCfg, ...cfg });
         return;
       }
       const text = await response.text();
       const cfg  = parseProperties(text);
       // Merge with defaults so missing keys always have a value
-      applyConfig({ ...defaults, ...cfg });
+      applyConfig({ ...defaults, ...inlineCfg, ...cfg });
     } catch (err) {
       console.warn('[config-parser] Could not load config.properties, using defaults.', err);
-      applyConfig(defaults);
+      applyConfig({ ...defaults, ...inlineCfg });
     }
   }
 

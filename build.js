@@ -110,6 +110,7 @@ function build() {
   const engMapUrl   = buildMapUrl(merged['engagement.venue'], engVenue);
   const wedMapUrl   = buildMapUrl(merged['wedding.venue'], wedVenue);
   const recMapUrl   = buildMapUrl(merged['reception.venue'], recVenue);
+  const homePageVideoUrl = merged['homePageVideoURL'] || 'Photo Galary/PreWedding/Video/preWeddingVideo.mp4';
 
   // 2. Read source HTML
   const htmlPath = path.join(root, 'index.html');
@@ -160,7 +161,7 @@ function build() {
 
   html = html.replace(
     '</head>',
-    `  <script>window.__weddingDate = new Date('${isoWed}T00:00:00');</script>\n</head>`
+    `  <script>\n    window.__APP_CONFIG = window.__APP_CONFIG || {};\n    window.__APP_CONFIG.homePageVideoURL = ${JSON.stringify(homePageVideoUrl)};\n  </script>\n  <script>window.__weddingDate = new Date('${isoWed}T00:00:00');</script>\n</head>`
   );
 
   // 4. Write dist/

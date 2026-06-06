@@ -130,6 +130,8 @@
      4. PARALLAX HERO
      ══════════════════════════════════════════════════════ */
   const heroBg = document.getElementById('heroBg');
+  const storyVideo = document.getElementById('homePageVideo');
+  let lastScrollY = window.scrollY || window.pageYOffset || 0;
   let ticking = false;
 
   function applyParallax() {
@@ -144,6 +146,14 @@
       requestAnimationFrame(applyParallax);
       ticking = true;
     }
+
+    const currentScrollY = window.scrollY || window.pageYOffset || 0;
+    if (storyVideo && currentScrollY < lastScrollY) {
+      storyVideo.muted = false;
+      storyVideo.autoplay = true;
+      storyVideo.play().catch(() => {});
+    }
+    lastScrollY = currentScrollY;
   }, { passive: true });
 
   // Respect reduced motion

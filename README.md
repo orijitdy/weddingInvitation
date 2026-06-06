@@ -9,6 +9,7 @@ A royal, romantic-futuristic static wedding invitation site for **Dolan Biswas**
 - **Hero** — Parallax background, particle starfield, live countdown timer
 - **Programs** — Ashirbad & Engagement / Wedding / Reception with Google Maps links
 - **Gallery** — Swiper.js slider with category filters, slide-in animations, lightbox
+- **Story Video** — Configurable homepage video with a local MP4 fallback embedded in the story section
 - **RSVP** — Validated form with Netlify Forms / Formspree integration
 - **Love Story** — Timeline-style narrative section
 - **Registry** — Gift links
@@ -66,9 +67,14 @@ groom.name=Arijit Dey
 
 show.rsvp=no
 show.registry=no
+
+homePageVideoIsURL=no
+homePageVideoURL=https://drive.google.com/file/d/1SvU69EFRKaZylPR2A2lfD9p7PD_OHufx/view?usp=drive_link
 ```
 
 > The current config already sets RSVP and registry visibility to off (`show.rsvp=no`, `show.registry=no`). Change those to `yes` if those sections should appear in the site.
+>
+> `homePageVideoIsURL=no` uses the local file `Photo Galary/PreWedding/Video/preWeddingVideo.mp4`. Set it to `yes` to switch to `homePageVideoURL` instead.
 
 > **How to get a Google Maps URL:** Open Google Maps → search for your venue → click Share → Copy Link. Paste the link as the venue value.
 
@@ -83,6 +89,8 @@ Drop images into the appropriate folder:
 | Engagement | `Photo Galary/Engagement/` |
 | Wedding | `Photo Galary/Wedding/` |
 | Reception | `Photo Galary/Reception/` |
+
+The story section uses the local video file at `Photo Galary/PreWedding/Video/preWeddingVideo.mp4` by default when `homePageVideoIsURL=no` in `config.properties`. If you want to use a remote URL instead, set `homePageVideoIsURL=yes` and update `homePageVideoURL`.
 
 Then update the `GALLERY_IMAGES` array in `assets/js/main.js`:
 
