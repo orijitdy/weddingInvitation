@@ -289,7 +289,7 @@
     }));
 
     const reelVideos = reelsFiles.map((filename, idx) => ({
-      src: `Photo Galary/Reels/${encodeURIComponent(filename)}?v=${Date.now()}`,
+      src: getMediaUrl(`Photo Galary/Reels/${filename}`),
       alt: `Reel ${idx + 1}`, category: 'reels', type: 'video'
     }));
 
@@ -625,4 +625,18 @@
      INIT COMPLETE
      ══════════════════════════════════════════════════════ */
   console.log('%c💍 Dolan & Arijit Wedding Site Loaded', 'color:#c9a24a;font-size:14px;font-weight:bold;');
+
+  function getMediaUrl(relativePath) {
+    if (window.location.hostname === 'orijitdy.github.io') {
+      const encodedPath = relativePath.split('/').map(segment => encodeURIComponent(segment)).join('/');
+      return `https://media.githubusercontent.com/media/orijitdy/weddingInvitation/refs/heads/main/${encodedPath}`;
+    }
+    return relativePath;
+  }
+
+  const saveTheDateVideo = document.getElementById('saveTheDateVideo');
+  if (saveTheDateVideo) {
+    saveTheDateVideo.src = getMediaUrl('Photo Galary/PreWedding/Video/Arijit_Dolan_Save_The_Date.mp4');
+    saveTheDateVideo.load();
+  }
 })();
