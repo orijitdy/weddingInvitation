@@ -466,5 +466,44 @@
   <script src="assets/js/config-parser.js?v=20260606"></script>
   <!-- Main JS -->
   <script src="assets/js/main.js?v=20261213"></script>
+
+  <script>
+    (function () {
+      if (window.location.hostname !== 'orijitdy.github.io') return;
+
+      const mediaBase = 'https://media.githubusercontent.com/media/orijitdy/weddingInvitation/refs/heads/main/';
+      const encodeRepoPath = (path) => path.split('/').map(part => encodeURIComponent(part)).join('/');
+
+      function fixDeployedVideos() {
+        const saveVideo = document.getElementById('saveTheDateVideo');
+        if (saveVideo) {
+          const saveUrl = mediaBase + encodeRepoPath('Photo Galary/PreWedding/Video/Arijit_Dolan_Save_The_Date.mp4');
+          if (!saveVideo.src.startsWith(mediaBase)) {
+            saveVideo.src = saveUrl;
+            saveVideo.load();
+          }
+        }
+
+        document.querySelectorAll('video[src]').forEach((video) => {
+          const src = video.getAttribute('src') || '';
+          if (/Photo%20Galary\/Reels\//.test(src) || /Photo Galary\/Reels\//.test(src)) {
+            let filename = src.split(/Photo(?:%20| )Galary\/Reels\//)[1] || '';
+            filename = filename.split('?')[0].replace(/%20/g, ' ');
+            if (filename) {
+              const reelUrl = mediaBase + encodeRepoPath(`Photo Galary/Reels/${decodeURIComponent(filename)}`);
+              if (!video.src.startsWith(mediaBase)) {
+                video.src = reelUrl;
+                video.load();
+              }
+            }
+          }
+        });
+      }
+
+      fixDeployedVideos();
+      new MutationObserver(fixDeployedVideos).observe(document.documentElement, { childList: true, subtree: true });
+      setInterval(fixDeployedVideos, 1000);
+    })();
+  </script>
 </body>
 </html>
