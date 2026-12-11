@@ -1,1 +1,2 @@
-*.mp4 filter=lfs diff=lfs merge=lfs -text
+# MP4 files are deployed directly by GitHub Pages and must remain real binaries
+*.mp4 -text

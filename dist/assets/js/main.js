@@ -289,7 +289,7 @@
     }));
 
     const reelVideos = reelsFiles.map((filename, idx) => ({
-      src: getMediaUrl(`Photo Galary/Reels/${filename}`),
+      src: `Photo Galary/Reels/${encodeURIComponent(filename)}?v=20261213`,
       alt: `Reel ${idx + 1}`, category: 'reels', type: 'video'
     }));
 
@@ -627,10 +627,6 @@
   console.log('%c💍 Dolan & Arijit Wedding Site Loaded', 'color:#c9a24a;font-size:14px;font-weight:bold;');
 
   function getMediaUrl(relativePath) {
-    if (window.location.hostname === 'orijitdy.github.io') {
-      const encodedPath = relativePath.split('/').map(segment => encodeURIComponent(segment)).join('/');
-      return `https://media.githubusercontent.com/media/orijitdy/weddingInvitation/refs/heads/main/${encodedPath}`;
-    }
     return relativePath;
   }
 
