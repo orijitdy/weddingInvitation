@@ -252,34 +252,55 @@
    * Each entry: { src, alt, category }
    * ─────────────────────────────────────────────────────
    */
-  const GALLERY_IMAGES = [
-    // ── Engagement ──
-    { src: 'Photo Galary/Engagement/engagement-01.jpg', alt: 'Engagement photo 1', category: 'engagement' },
-    { src: 'Photo Galary/Engagement/engagement-02.jpg', alt: 'Engagement photo 2', category: 'engagement' },
-    { src: 'Photo Galary/Engagement/engagement-03.jpg', alt: 'Engagement photo 3', category: 'engagement' },
-    { src: 'Photo Galary/Engagement/engagement-04.jpg', alt: 'Engagement photo 4', category: 'engagement' },
-    { src: 'Photo Galary/Engagement/engagement-05.jpg', alt: 'Engagement photo 5', category: 'engagement' },
-    { src: 'Photo Galary/Engagement/engagement-06.jpg', alt: 'Engagement photo 6', category: 'engagement' },
-    { src: 'Photo Galary/Engagement/engagement-07.jpg', alt: 'Engagement photo 7', category: 'engagement' },
-    { src: 'Photo Galary/Engagement/engagement-08.jpg', alt: 'Engagement photo 8', category: 'engagement' },
-    { src: 'Photo Galary/Engagement/engagement-09.jpg', alt: 'Engagement photo 9', category: 'engagement' },
-    { src: 'Photo Galary/Engagement/engagement-10.jpg', alt: 'Engagement photo 10', category: 'engagement' },
-    { src: 'Photo Galary/Engagement/hero.jpg', alt: 'Engagement hero photo', category: 'engagement' },
-    // ── Wedding ──
-    { src: 'Photo Galary/Wedding/wedding-01.jpg', alt: 'Wedding photo 1', category: 'wedding' },
-    { src: 'Photo Galary/Wedding/wedding-02.jpg', alt: 'Wedding photo 2', category: 'wedding' },
-    // ── Reception ──
-    { src: 'Photo Galary/Reception/reception-01.jpg', alt: 'Reception photo 1', category: 'reception' },
-    { src: 'Photo Galary/Reception/reception-02.jpg', alt: 'Reception photo 2', category: 'reception' },
-  ];
+  const GALLERY_IMAGES = [];
 
   const wrapper = document.getElementById('galleryWrapper');
-  let lightboxImages = GALLERY_IMAGES;
+  let lightboxImages = [];
+
+  async function loadGalleryImages() {
+    let preWeddingFiles = Array.isArray(window.__GALLERY_PREWEDDING_FILES) ? window.__GALLERY_PREWEDDING_FILES : null;
+    let engagementFiles = Array.isArray(window.__GALLERY_ENGAGEMENT_FILES) ? window.__GALLERY_ENGAGEMENT_FILES : null;
+    let reelsFiles = Array.isArray(window.__GALLERY_REELS_FILES) ? window.__GALLERY_REELS_FILES : null;
+
+    if (!preWeddingFiles || !engagementFiles || !reelsFiles) {
+      try {
+        const response = await fetch(`./gallery-manifest.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error('Gallery manifest unavailable');
+        const manifest = await response.json();
+        preWeddingFiles = preWeddingFiles || manifest.prewedding || [];
+        engagementFiles = engagementFiles || manifest.engagement || [];
+        reelsFiles = reelsFiles || manifest.reels || [];
+      } catch (error) {
+        console.warn('Could not load gallery-manifest.json:', error);
+        preWeddingFiles = preWeddingFiles || [];
+        engagementFiles = engagementFiles || [];
+        reelsFiles = reelsFiles || [];
+      }
+    }
+
+    const preWeddingImages = preWeddingFiles.map((filename, idx) => ({
+      src: `Photo Galary/PreWedding/${encodeURIComponent(filename)}?v=${Date.now()}`,
+      alt: `Pre-wedding photo ${idx + 1}`, category: 'prewedding', type: 'image'
+    }));
+
+    const engagementImages = engagementFiles.map((filename, idx) => ({
+      src: `Photo Galary/Engagement/${encodeURIComponent(filename)}?v=${Date.now()}`,
+      alt: `Engagement photo ${idx + 1}`, category: 'engagement', type: 'image'
+    }));
+
+    const reelVideos = reelsFiles.map((filename, idx) => ({
+      src: `Photo Galary/Reels/${encodeURIComponent(filename)}?v=${Date.now()}`,
+      alt: `Reel ${idx + 1}`, category: 'reels', type: 'video'
+    }));
+
+    GALLERY_IMAGES.push(...engagementImages, ...preWeddingImages, ...reelVideos);
+
+    const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+    renderGallery(activeFilter);
+  }
 
   function getVisibleImages(filter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all') {
-    return filter === 'all'
-      ? GALLERY_IMAGES
-      : GALLERY_IMAGES.filter(img => img.category === filter);
+    return filter === 'all' ? GALLERY_IMAGES : GALLERY_IMAGES.filter(img => img.category === filter);
   }
 
   function renderGallery(filter = 'all') {
@@ -294,18 +315,16 @@
       slide.dataset.category = img.category;
       slide.dataset.index = String(idx);
 
+      const mediaMarkup = img.type === 'video'
+        ? `<video src="${img.src}" muted loop playsinline preload="metadata" aria-label="${img.alt}"></video>`
+        : `<img src="${img.src}" alt="${img.alt}" loading="lazy" decoding="async" />`;
+
       slide.innerHTML = `
         <div class="gallery-card" tabindex="0" role="button"
              aria-label="View ${img.alt}" data-index="${idx}">
-          <img
-            src="${img.src}"
-            alt="${img.alt}"
-            loading="lazy"
-            decoding="async"
-            onerror="this.closest('.gallery-card').innerHTML = '<div class=\\'gallery-img-placeholder\\'><span>📸</span><p>${img.alt}</p><small>${img.src}</small></div>'"
-          />
+          ${mediaMarkup}
           <div class="gallery-card-overlay">
-            <span style="color:var(--ivory);font-family:var(--font-serif);font-size:0.85rem;font-style:italic;">Click to enlarge</span>
+            <span style="color:var(--ivory);font-family:var(--font-serif);font-size:0.85rem;font-style:italic;">${img.type === 'video' ? 'Play reel' : 'Click to enlarge'}</span>
           </div>
         </div>`;
 
@@ -358,7 +377,7 @@
     });
   }
 
-  renderGallery('all');
+  loadGalleryImages();
 
   // ── Category filter ─────────────────────────────────────────────
   const filterBtns = document.querySelectorAll('.filter-btn');
@@ -396,18 +415,29 @@
     const item = lightboxImages[idx];
     if (!item || !lightbox || !lightboxImg) return;
 
-    lightboxImg.src  = item.src;
-    lightboxImg.alt  = item.alt;
+    setLightboxMedia(item);
+
     lightbox.hidden  = false;
     document.body.style.overflow = 'hidden';
     lastFocused = document.activeElement;
     lightboxClose.focus();
   }
 
+  function setLightboxMedia(item) {
+    if (!item || !lightbox) return;
+    const content = lightbox.querySelector('.lightbox-content');
+    if (!content) return;
+
+    content.innerHTML = item.type === 'video'
+      ? `<video src="${item.src}" class="lightbox-video" controls autoplay playsinline muted></video>`
+      : `<img src="${item.src}" alt="${item.alt}" class="lightbox-img" />`;
+  }
+
   function closeLightbox() {
     if (!lightbox) return;
     lightbox.hidden = true;
-    lightboxImg.src = '';
+    const content = lightbox.querySelector('.lightbox-content');
+    if (content) content.innerHTML = '';
     document.body.style.overflow = '';
     if (lastFocused) lastFocused.focus();
   }
@@ -415,13 +445,13 @@
   function showPrev() {
     lightboxCurrentIdx = (lightboxCurrentIdx - 1 + lightboxImages.length) % lightboxImages.length;
     const item = lightboxImages[lightboxCurrentIdx];
-    if (lightboxImg && item) { lightboxImg.src = item.src; lightboxImg.alt = item.alt; }
+    if (item) setLightboxMedia(item);
   }
 
   function showNext() {
     lightboxCurrentIdx = (lightboxCurrentIdx + 1) % lightboxImages.length;
     const item = lightboxImages[lightboxCurrentIdx];
-    if (lightboxImg && item) { lightboxImg.src = item.src; lightboxImg.alt = item.alt; }
+    if (item) setLightboxMedia(item);
   }
 
   // Open on gallery card click/keyboard

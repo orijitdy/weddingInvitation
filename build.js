@@ -110,7 +110,7 @@ function build() {
   const engMapUrl   = buildMapUrl(merged['engagement.venue'], engVenue);
   const wedMapUrl   = buildMapUrl(merged['wedding.venue'], wedVenue);
   const recMapUrl   = buildMapUrl(merged['reception.venue'], recVenue);
-  const homePageVideoUrl = merged['homePageVideoURL'] || 'Photo Galary/PreWedding/Video/preWeddingVideo.mp4';
+  const homePageVideoUrl = merged['homePageVideoURL'] || 'Photo Galary/PreWedding/Video/Arijit_Dolan_Save_The_Date.mp4';
 
   // 2. Read source HTML
   const htmlPath = path.join(root, 'index.html');
@@ -164,15 +164,42 @@ function build() {
     `  <script>\n    window.__APP_CONFIG = window.__APP_CONFIG || {};\n    window.__APP_CONFIG.homePageVideoURL = ${JSON.stringify(homePageVideoUrl)};\n  </script>\n  <script>window.__weddingDate = new Date('${isoWed}T00:00:00');</script>\n</head>`
   );
 
-  // 4. Write dist/
+  // 4. Generate gallery manifest and write dist/
+  const preWeddingDir = path.join(root, 'Photo Galary', 'PreWedding');
+  const engagementDir = path.join(root, 'Photo Galary', 'Engagement');
+  const reelsDir = path.join(root, 'Photo Galary', 'Reels');
+  const supportedImage = /\.(jpe?g|png|webp)$/i;
+  const supportedVideo = /\.(mp4|webm|ogg)$/i;
+  const preWeddingFiles = fs.existsSync(preWeddingDir)
+    ? fs.readdirSync(preWeddingDir).filter(name => supportedImage.test(name)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    : [];
+  const engagementFiles = fs.existsSync(engagementDir)
+    ? fs.readdirSync(engagementDir).filter(name => supportedImage.test(name)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    : [];
+  const reelsFiles = fs.existsSync(reelsDir)
+    ? fs.readdirSync(reelsDir).filter(name => supportedVideo.test(name)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    : [];
+  const galleryManifest = JSON.stringify({ prewedding: preWeddingFiles, engagement: engagementFiles, reels: reelsFiles }, null, 2);
+  const galleryFilesScript = `  <script>
+    window.__GALLERY_PREWEDDING_FILES = ${JSON.stringify(preWeddingFiles)};
+    window.__GALLERY_ENGAGEMENT_FILES = ${JSON.stringify(engagementFiles)};
+    window.__GALLERY_REELS_FILES = ${JSON.stringify(reelsFiles)};
+  </script>
+`;
+
   fs.mkdirSync(dist, { recursive: true });
-  fs.writeFileSync(path.join(dist, 'index.html'), html, 'utf8');
-  console.log('✅  dist/index.html written');
+  fs.writeFileSync(path.join(root, 'gallery-manifest.json'), galleryManifest, 'utf8');
+  fs.writeFileSync(path.join(dist, 'gallery-manifest.json'), galleryManifest, 'utf8');
 
   // 5. Copy assets
   copyDir(path.join(root, 'assets'),          path.join(dist, 'assets'));
   copyDir(path.join(root, 'Photo Galary'),    path.join(dist, 'Photo Galary'));
   fs.copyFileSync(cfgPath, path.join(dist, 'config.properties'));
+
+  html = html.replace('</head>', `${galleryFilesScript}</head>`);
+
+  fs.writeFileSync(path.join(dist, 'index.html'), html, 'utf8');
+  console.log('✅  dist/index.html written');
 
   console.log('✅  Assets copied to dist/');
   console.log('🎉  Build complete! Deploy the dist/ folder.\n');

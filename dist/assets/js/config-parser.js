@@ -146,7 +146,7 @@
 
     // ── Story Video ─────────────────────────────────────────────
     const useUrlVideo = String(cfg['homePageVideoIsURL'] ?? 'no').trim().toLowerCase() === 'yes';
-    const defaultVideoUrl = 'Photo Galary/PreWedding/Video/preWeddingVideo.mp4';
+    const defaultVideoUrl = 'Photo Galary/PreWedding/Video/Arijit_Dolan_Save_The_Date.mp4';
     const homePageVideoURL = useUrlVideo
       ? normalizeVideoUrl(cfg['homePageVideoURL'] || defaultVideoUrl)
       : defaultVideoUrl;
@@ -219,7 +219,7 @@
       'wedding.venue.name':    'Lee Banquet Hall, Kolkata',
       'reception.venue.name':  'The Aryan Palace, Kolkata',
       'homePageVideoIsURL':    'no',
-      'homePageVideoURL':      'Photo Galary/PreWedding/Video/preWeddingVideo.mp4',
+      'homePageVideoURL':      'Photo Galary/PreWedding/Video/Arijit_Dolan_Save_The_Date.mp4',
     };
 
     if (window.location.protocol === 'file:' && Object.keys(inlineCfg).length) {

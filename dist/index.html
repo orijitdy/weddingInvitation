@@ -26,9 +26,14 @@
   </script>
   <script>
     window.__APP_CONFIG = window.__APP_CONFIG || {};
-    window.__APP_CONFIG.homePageVideoURL = "https://drive.google.com/file/d/1SvU69EFRKaZylPR2A2lfD9p7PD_OHufx/view?usp=drive_link";
+    window.__APP_CONFIG.homePageVideoURL = "Photo Galary/PreWedding/Video/Arijit_Dolan_Save_The_Date.mp4";
   </script>
   <script>window.__weddingDate = new Date('2027-01-29T00:00:00');</script>
+  <script>
+    window.__GALLERY_PREWEDDING_FILES = ["SSC03139.JPG","SSC03140.JPG","SSC03142.JPG","SSC03148.JPG","SSC03149.JPG","SSC03151.JPG","SSC03154.JPG","SSC03157.JPG","SSC03158.JPG","SSC03162.JPG","SSC03182.JPG","SSC03183.JPG","SSC03186.JPG","SSC03187.JPG","SSC03188.JPG","SSC03189.JPG","SSC03205.JPG","SSC03210.JPG","SSC03212.JPG","SSC03215.JPG","SSC03218.JPG","SSC03222.JPG","SSC03225.JPG","SSC03230.JPG","SSC03238.JPG","SSC03244.JPG","SSC03248.JPG","SSC03260.JPG","SSC03266.JPG","SSC04017.JPG","SSC04020.JPG","SSC04028.JPG","SSC04040.JPG","SSC04042.JPG","SSC04045.JPG","SSC04051.JPG","SSC04057.JPG","SSC04062.JPG"];
+    window.__GALLERY_ENGAGEMENT_FILES = ["SSC03270.JPG","SSC03304.JPG","SSC03306.JPG","SSC03345.JPG","SSC03353.JPG","SSC03363.JPG","SSC03414.JPG","SSC03428.JPG","SSC03438.JPG","SSC03440.JPG","SSC03447.JPG","SSC03475.JPG","SSC03478.JPG","SSC03482.JPG","SSC03484.JPG","SSC03485.JPG","SSC03489.JPG","SSC03492.JPG","SSC03493.JPG","SSC03495.JPG","SSC03529.JPG","SSC03533.JPG","SSC03541.JPG","SSC03553.JPG","SSC03562.JPG","SSC03579.JPG","SSC03610.JPG","SSC03613.JPG","SSC03631.JPG","SSC03632.JPG","SSC03643.JPG","SSC03652.JPG","SSC03656.JPG","SSC03670 - Copy.JPG","SSC03670.JPG","SSC03693.JPG","SSC03706.JPG","SSC03713.JPG","SSC03733.JPG","SSC03740.JPG","SSC03746.JPG","SSC03748.JPG","SSC03774.JPG","SSC03778.JPG","SSC03799.JPG","SSC03820.JPG","SSC03823.JPG","SSC03842.JPG","SSC03852.JPG","SSC03853.JPG","SSC03869.JPG","SSC03878.JPG","SSC03888.JPG","SSC03896.JPG","SSC03908.JPG","SSC03923.JPG","SSC03931.JPG","SSC03936.JPG","SSC03990.JPG","SSC04004.JPG"];
+    window.__GALLERY_REELS_FILES = ["WhatsApp Video 2026-12-11 at 11.38.40 PM.mp4","WhatsApp Video 2026-12-11 at 11.38.51 PM.mp4"];
+  </script>
 </head>
 <body>
 
@@ -119,6 +124,7 @@
       <div class="story-image-wrap reveal-left">
         <div class="story-img-placeholder" aria-label="Love story video">
           <div class="story-img-inner">
+<!--  TODO: Replace with actual video element once we have the final video ready. For now, using an iframe to embed the Google Drive preview.
             <video
               id="homePageVideo"
               controls
@@ -127,7 +133,30 @@
               loop
               preload="metadata"
               style="width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;"
-            ></video>
+            >
+            </video>
+            -->
+
+           <div style="position:absolute;inset:0;border-radius:16px;overflow:hidden;">
+                <img
+                  id="storyThumbnail"
+                  src="Photo Galary/PreWedding/Video/Save_The_Date_Thumbnail.jpg"
+                  alt="Play Save the Date video"
+                  style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;cursor:pointer;z-index:2;"
+                  onclick="this.style.display='none';document.getElementById('saveTheDateVideoWrapper').style.display='block';document.getElementById('saveTheDateVideo').play();"
+                />
+
+                <div id="saveTheDateVideoWrapper" class="video-wrapper">
+                  <video
+                    id="saveTheDateVideo"
+                    src="Photo Galary/PreWedding/Video/Arijit_Dolan_Save_The_Date.mp4"
+                    controls
+                    playsinline
+                    preload="metadata"
+                  ></video>
+                </div>
+              </div>
+
           </div>
         </div>
         <div class="story-img-frame" aria-hidden="true"></div>
@@ -227,63 +256,15 @@
     <!-- Filter Tabs -->
     <div class="gallery-filters reveal-up" style="--delay:0.3s" role="tablist" aria-label="Gallery filter">
       <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Photos</button>
+      <button class="filter-btn" data-filter="prewedding" role="tab" aria-selected="false">Pre-Wedding</button>
       <button class="filter-btn" data-filter="engagement" role="tab" aria-selected="false">Engagement</button>
-      <button class="filter-btn" data-filter="wedding" role="tab" aria-selected="false">Wedding</button>
-      <button class="filter-btn" data-filter="reception" role="tab" aria-selected="false">Reception</button>
+      <button class="filter-btn" data-filter="reels" role="tab" aria-selected="false">Reels</button>
     </div>
 
     <!-- Swiper Gallery -->
     <div class="swiper gallery-swiper reveal-up" style="--delay:0.4s" aria-label="Photo gallery slider">
       <div class="swiper-wrapper" id="galleryWrapper">
-        <!-- Populated by JS — placeholder cards shown until real images load -->
-        <div class="swiper-slide gallery-slide" data-category="engagement">
-          <div class="gallery-card">
-            <div class="gallery-img-placeholder" role="img" aria-label="Engagement photo 1">
-              <span>📸</span><p>Engagement Photo</p>
-              <small>Photo Galary/Engagement/</small>
-            </div>
-          </div>
-        </div>
-        <div class="swiper-slide gallery-slide" data-category="engagement">
-          <div class="gallery-card">
-            <div class="gallery-img-placeholder" role="img" aria-label="Engagement photo 2">
-              <span>📸</span><p>Engagement Photo</p>
-              <small>Photo Galary/Engagement/</small>
-            </div>
-          </div>
-        </div>
-        <div class="swiper-slide gallery-slide" data-category="wedding">
-          <div class="gallery-card">
-            <div class="gallery-img-placeholder" role="img" aria-label="Wedding photo 1">
-              <span>📸</span><p>Wedding Photo</p>
-              <small>Photo Galary/Wedding/</small>
-            </div>
-          </div>
-        </div>
-        <div class="swiper-slide gallery-slide" data-category="wedding">
-          <div class="gallery-card">
-            <div class="gallery-img-placeholder" role="img" aria-label="Wedding photo 2">
-              <span>📸</span><p>Wedding Photo</p>
-              <small>Photo Galary/Wedding/</small>
-            </div>
-          </div>
-        </div>
-        <div class="swiper-slide gallery-slide" data-category="reception">
-          <div class="gallery-card">
-            <div class="gallery-img-placeholder" role="img" aria-label="Reception photo 1">
-              <span>📸</span><p>Reception Photo</p>
-              <small>Photo Galary/Reception/</small>
-            </div>
-          </div>
-        </div>
-        <div class="swiper-slide gallery-slide" data-category="reception">
-          <div class="gallery-card">
-            <div class="gallery-img-placeholder" role="img" aria-label="Reception photo 2">
-              <span>📸</span><p>Reception Photo</p>
-              <small>Photo Galary/Reception/</small>
-            </div>
-          </div>
-        </div>
+        <!-- Populated by JS from the Photo Galary folders -->
       </div>
       <div class="swiper-pagination" aria-label="Gallery pagination"></div>
       <button class="swiper-button-prev" aria-label="Previous photo"></button>
@@ -494,6 +475,6 @@
   <!-- Config Parser -->
   <script src="assets/js/config-parser.js?v=20260606"></script>
   <!-- Main JS -->
-  <script src="assets/js/main.js?v=20260606"></script>
+  <script src="assets/js/main.js?v=20261212"></script>
 </body>
 </html>
